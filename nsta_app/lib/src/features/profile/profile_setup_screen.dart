@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -68,7 +69,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
 
   Future<void> _saveProfile() async {
     if (_height.text.isEmpty || _weight.text.isEmpty) {
-      Get.snackbar('Error', 'Please enter height and weight',
+      Get.snackbar(AppLocalizations.of(context)!.error, AppLocalizations.of(context)!.pleaseEnterHeightWeight,
           snackPosition: SnackPosition.BOTTOM);
       return;
     }
@@ -85,11 +86,11 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         'updatedAt': FieldValue.serverTimestamp(),
       }, SetOptions(merge: true)); 
 
-      Get.snackbar('Success', 'Profile updated successfully',
+      Get.snackbar(AppLocalizations.of(context)!.success, AppLocalizations.of(context)!.profileUpdatedSuccessfully,
           snackPosition: SnackPosition.BOTTOM);
       Get.to(() => const DashboardScreen());
     } on FirebaseException catch (e) {
-      Get.snackbar('Error', e.message ?? 'Profile update failed',
+      Get.snackbar(AppLocalizations.of(context)!.error, e.message ?? AppLocalizations.of(context)!.profileUpdateFailed,
           snackPosition: SnackPosition.BOTTOM);
     }
   }
@@ -98,7 +99,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar2(
-        title: 'Profile Setup',
+        title: AppLocalizations.of(context)!.profileSetup,
         icon: Icons.arrow_back_outlined,
         onPressed: () => Get.back(),
       ),
@@ -141,44 +142,44 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            const Text('Height (cm)',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(AppLocalizations.of(context)!.heightCm,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             TextField(
               controller: _height,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                hintText: 'Height (cm)',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                hintText: AppLocalizations.of(context)!.heightCm,
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
-            const Text('Weight (kg)',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(AppLocalizations.of(context)!.weightKg,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             TextField(
               controller: _weight,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                hintText: 'Weight (kg)',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                hintText: AppLocalizations.of(context)!.weightKg,
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
-            const Text('Sport Preference (Optional)',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(AppLocalizations.of(context)!.sportPreferenceOptional,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             DropdownButtonFormField<String>(
               decoration: const InputDecoration(border: OutlineInputBorder()),
-              hint: const Text("Select a sport"),
+              hint: Text(AppLocalizations.of(context)!.selectASport),
               value: _sport,
               onChanged: (v) => setState(() => _sport = v),
-              items: const [
-                DropdownMenuItem(value: 'football', child: Text('Football')),
-                DropdownMenuItem(value: 'basketball', child: Text('Basketball')),
-                DropdownMenuItem(value: 'cricket', child: Text('Cricket')),
+              items: [
+                DropdownMenuItem(value: 'football', child: Text(AppLocalizations.of(context)!.football)),
+                DropdownMenuItem(value: 'basketball', child: Text(AppLocalizations.of(context)!.basketball)),
+                DropdownMenuItem(value: 'cricket', child: Text(AppLocalizations.of(context)!.cricket)),
               ],
             ),
             const SizedBox(height: 24),
             PrimaryButton(
-              label: 'Save & Go To Dashboard',
+              label: AppLocalizations.of(context)!.saveAndGoToDashboard,
               onPressed: _saveProfile,
             ),
           ],

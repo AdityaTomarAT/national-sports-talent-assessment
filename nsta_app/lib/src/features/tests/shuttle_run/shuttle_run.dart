@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:sih/src/shared/widgets/buttons.dart'; // Assuming you have this file
 
 class ShuttleRunIntroScreen extends StatefulWidget {
@@ -12,7 +13,7 @@ class _ShuttleRunIntroScreenState extends State<ShuttleRunIntroScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('New Test')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.newTest)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
@@ -29,16 +30,16 @@ class _ShuttleRunIntroScreenState extends State<ShuttleRunIntroScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            const Text('Shuttle Run', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+            Text(AppLocalizations.of(context)!.shuttleRun, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
-            const Text(
-              'Run between two marked points as fast as possible. Ensure the camera captures the entire running path.',
-              style: TextStyle(color: Colors.black54),
+            Text(
+              AppLocalizations.of(context)!.runBetweenMarkedPoints,
+              style: const TextStyle(color: Colors.black54),
             ),
             const SizedBox(height: 24),
-            PrimaryButton(label: 'Start Test', onPressed: () => Navigator.of(context).pushNamed('/tests/camera')),
+            PrimaryButton(label: AppLocalizations.of(context)!.startTest, onPressed: () => Navigator.of(context).pushNamed('/tests/camera')),
             const SizedBox(height: 12),
-            SecondaryButton(label: 'Watch Demo', onPressed: () {}),
+            SecondaryButton(label: AppLocalizations.of(context)!.watchDemo, onPressed: () {}),
           ],
         ),
       ),

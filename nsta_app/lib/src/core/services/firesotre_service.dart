@@ -15,6 +15,8 @@ class FirestoreService {
     try {
       final uid = _auth.currentUser!.uid;
 
+      
+
       await _db.collection('users').doc(uid).set({
         'name': name,
         'age': age,

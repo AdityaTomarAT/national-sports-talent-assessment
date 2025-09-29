@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:get/get.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:get_storage/get_storage.dart';
@@ -6,7 +7,6 @@ import 'package:sih/src/core/services/auth_service.dart';
 import 'package:sih/src/features/auth/login_screen.dart';
 import 'package:sih/src/shared/widgets/custom_appbar.dart';
 import '../../shared/widgets/buttons.dart';
-import '../profile/create_profile_screen.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -26,14 +26,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final box = GetStorage();
 
   void _show(String msg) =>
-      Get.snackbar('Info', msg, snackPosition: SnackPosition.BOTTOM);
+      Get.snackbar(AppLocalizations.of(context)!.info, msg, snackPosition: SnackPosition.BOTTOM);
 
   void _handleSignUp() async {
     if (_name.text.isEmpty ||
         _phone.text.isEmpty ||
         _email.text.isEmpty ||
         _pass.text.isEmpty) {
-      return _show('Please fill all fields');
+      return _show(AppLocalizations.of(context)!.pleaseFillAllFields);
     }
 
     setState(() => _loading = true);
@@ -71,15 +71,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'Signup'),
+      appBar: CustomAppBar(title: AppLocalizations.of(context)!.signup),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: ListView(
           children: [
-            _fieldLabel('Full Name'),
+            _fieldLabel(AppLocalizations.of(context)!.fullName),
             TextField(controller: _name),
             const SizedBox(height: 16),
-            _fieldLabel('Phone Number'),
+            _fieldLabel(AppLocalizations.of(context)!.phoneNumber),
             Row(
               children: [
                 Container(
@@ -103,8 +103,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   child: TextField(
                     controller: _phone,
                     keyboardType: TextInputType.phone,
-                    decoration: const InputDecoration(
-                      hintText: 'Phone number',
+                    decoration: InputDecoration(
+                      hintText: AppLocalizations.of(context)!.phoneNumberHint,
                       isDense: true,
                     ),
                   ),
@@ -112,13 +112,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
               ],
             ),
             const SizedBox(height: 16),
-            _fieldLabel('Email Address'),
+            _fieldLabel(AppLocalizations.of(context)!.emailAddress),
             TextField(
               controller: _email,
               keyboardType: TextInputType.emailAddress,
             ),
             const SizedBox(height: 16),
-            _fieldLabel('Password'),
+            _fieldLabel(AppLocalizations.of(context)!.password),
             TextField(
               decoration: InputDecoration(
                   suffix: InkWell(
@@ -138,7 +138,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             ),
             const SizedBox(height: 24),
             PrimaryButton(
-              label: _loading ? 'Please wait...' : 'Create Account',
+              label: _loading ? AppLocalizations.of(context)!.pleaseWait : AppLocalizations.of(context)!.createAccount,
               onPressed: _loading ? null : _handleSignUp,
             ),
           ],

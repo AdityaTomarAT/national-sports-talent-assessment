@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:get/get.dart';
 import 'package:sih/src/core/services/auth_service.dart';
 // import '../../../src/services/auth_service.dart';
@@ -20,7 +21,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
   void _verify() async {
     if (_otp.text.isEmpty) {
-      Get.snackbar('Error', 'Enter OTP',
+      Get.snackbar(AppLocalizations.of(context)!.error, AppLocalizations.of(context)!.enterOtpError,
         snackPosition: SnackPosition.BOTTOM);
     }
     setState(() => _loading = true);
@@ -33,7 +34,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
       },
       onError: (msg) {
         setState(() => _loading = false);
-        Get.snackbar('Error', msg, snackPosition: SnackPosition.BOTTOM);
+        Get.snackbar(AppLocalizations.of(context)!.error, msg, snackPosition: SnackPosition.BOTTOM);
       },
     );
   }
@@ -41,16 +42,16 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Verify ${widget.phoneNumber}')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.verifyPhone(widget.phoneNumber))),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(children: [
           TextField(controller: _otp,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(hintText: 'Enter OTP')),
+              decoration: InputDecoration(hintText: AppLocalizations.of(context)!.enterOtp)),
           const SizedBox(height: 16),
           PrimaryButton(
-            label: _loading ? 'Verifying...' : 'Verify OTP',
+            label: _loading ? AppLocalizations.of(context)!.verifying : AppLocalizations.of(context)!.verifyOtp,
             onPressed: _loading ? null : _verify,
           ),
         ]),

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sih/src/features/tests/endurance/endurance.dart';
@@ -7,6 +8,10 @@ import 'package:sih/src/features/tests/height/heigh_test.dart';
 import 'package:sih/src/features/tests/shuttle_run/shuttle_run.dart';
 import 'package:sih/src/features/tests/sit-ups/sit-ups.dart';
 import 'package:sih/src/features/tests/veritcal_jump.dart/vertical_jump_intro_screen.dart';
+import 'package:sih/src/features/tests/sit_and_reach/sit_and_reach_intro_screen.dart';
+import 'package:sih/src/features/tests/broad_jump/broad_jump_intro_screen.dart';
+import 'package:sih/src/features/tests/medicine_ball/medicine_ball_intro_screen.dart';
+import 'package:sih/src/features/tests/sprint/sprint_intro_screen.dart';
 import 'package:sih/src/shared/widgets/card.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -81,7 +86,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ),],
         title: Text(
-          'Hi.. $userName 👋',
+          '${AppLocalizations.of(context)!.hi}.. $userName',
           style: const TextStyle(color: Colors.white),
         ),
         backgroundColor: Theme.of(context).primaryColor,
@@ -93,39 +98,72 @@ class _HomePageState extends State<HomePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 24),
+            // Row 1: Height, Weight
             Row(
               children: [
-                Expanded(child: buildCard('Vertical Jump', Icons.sports_handball, onTap: (){
-                  Get.to(VerticalJumpIntroScreen());
+                Expanded(child: buildCard(AppLocalizations.of(context)!.height, Icons.height, onTap: (){
+                  Get.to(HeightWeightIntroScreen());
                 })),
                 const SizedBox(width: 12),
-                Expanded(child: buildCard('Shuttle Run', Icons.directions_run, onTap: (){
+                Expanded(child: buildCard(AppLocalizations.of(context)!.weight, Icons.monitor_weight, onTap: (){
+                  Get.to(HeightWeightIntroScreen());
+                })),
+              ],
+            ),
+            const SizedBox(height: 12),
+            
+            // Row 2: Sit and Reach, Standing Vertical Jump
+            Row(
+              children: [
+                Expanded(child: buildCard(AppLocalizations.of(context)!.sitAndReach, Icons.accessibility_new, onTap: (){
+                  Get.to(SitAndReachIntroScreen());
+                })),
+                const SizedBox(width: 12),
+                Expanded(child: buildCard(AppLocalizations.of(context)!.standingVerticalJump, Icons.sports_handball, onTap: (){
+                  Get.to(VerticalJumpIntroScreen());
+                })),
+              ],
+            ),
+            const SizedBox(height: 12),
+            
+            // Row 3: Standing Broad Jump, Medicine Ball Throw
+            Row(
+              children: [
+                Expanded(child: buildCard(AppLocalizations.of(context)!.standingBroadJump, Icons.directions_run, onTap: (){
+                  Get.to(BroadJumpIntroScreen());
+                })),
+                const SizedBox(width: 12),
+                Expanded(child: buildCard(AppLocalizations.of(context)!.medicineBallThrow, Icons.sports_volleyball, onTap: (){
+                  Get.to(MedicineBallIntroScreen());
+                })),
+              ],
+            ),
+            const SizedBox(height: 12),
+            
+            // Row 4: 30m Sprint, 4x10m Shuttle Run
+            Row(
+              children: [
+                Expanded(child: buildCard(AppLocalizations.of(context)!.thirtyMeterSprint, Icons.speed, onTap: (){
+                  Get.to(SprintIntroScreen());
+                })),
+                const SizedBox(width: 12),
+                Expanded(child: buildCard(AppLocalizations.of(context)!.fourByTenShuttleRun, Icons.directions_run, onTap: (){
                   Get.to(ShuttleRunIntroScreen());
                 })),
               ],
             ),
             const SizedBox(height: 12),
+            
+            // Row 5: Sit-ups, Endurance Run
             Row(
               children: [
-                Expanded(child: buildCard('Sit-ups', Icons.fitness_center, onTap: (){
+                Expanded(child: buildCard(AppLocalizations.of(context)!.sitUps, Icons.fitness_center, onTap: (){
                   Get.to(SitUpsIntroScreen());
                 })),
                 const SizedBox(width: 12),
-                Expanded(
-                    child:
-                        buildCard('Endurance Run', Icons.directions_run_outlined, onTap: (){
+                Expanded(child: buildCard(AppLocalizations.of(context)!.enduranceRun, Icons.directions_run_outlined, onTap: (){
                   Get.to(EnduranceRunIntroScreen());
                 })),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(child: buildCard('Height/Weight', Icons.straighten, onTap: (){
-                  Get.to(HeightWeightIntroScreen());
-                })),
-                const SizedBox(width: 12),
-                Expanded(child: buildCard('More Tests', Icons.more_horiz)),
               ],
             ),
           ],

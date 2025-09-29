@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:sih/src/shared/widgets/buttons.dart';
 import 'package:sih/src/shared/widgets/custom_appbar.dart'; // Assuming you have this file
 
@@ -13,7 +14,7 @@ class _HeightWeightIntroScreenState extends State<HeightWeightIntroScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar2(title: 'Height & Weight', icon: Icons.arrow_back_sharp),
+      appBar: CustomAppBar2(title: AppLocalizations.of(context)!.heightWeightTest, icon: Icons.arrow_back_sharp, onPressed: Navigator.of(context).pop,),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
@@ -30,19 +31,19 @@ class _HeightWeightIntroScreenState extends State<HeightWeightIntroScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            const Text('Height / Weight', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+            Text(AppLocalizations.of(context)!.heightWeight, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
-            const Text(
-              'Enter your height and weight accurately. This information is crucial for your athletic profile.',
-              style: TextStyle(color: Colors.black54),
+            Text(
+              AppLocalizations.of(context)!.enterHeightWeightAccurately,
+              style: const TextStyle(color: Colors.black54),
             ),
             const SizedBox(height: 24),
             // TODO: This button should navigate to a data entry form, not the camera.
-            PrimaryButton(label: 'Enter Data', onPressed: () {
+            PrimaryButton(label: AppLocalizations.of(context)!.enterData, onPressed: () {
               // Navigator.of(context).pushNamed('/tests/data-entry-form');
             }),
             const SizedBox(height: 12),
-            SecondaryButton(label: 'How to Measure', onPressed: () {}),
+            SecondaryButton(label: AppLocalizations.of(context)!.howToMeasure, onPressed: () {}),
           ],
         ),
       ),

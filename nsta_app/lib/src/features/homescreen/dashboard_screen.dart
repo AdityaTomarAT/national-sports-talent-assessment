@@ -1,11 +1,9 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:sih/src/features/homescreen/home_Screen.dart';
 import 'package:sih/src/features/homescreen/leaderboard_screen.dart';
 import 'package:sih/src/features/homescreen/settings_screen.dart';
 import 'package:sih/src/features/profile/profile_screen.dart';
-import 'package:sih/src/shared/widgets/card.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -48,11 +46,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             selectedIndex: _currentIndex,
             onTabChange: (index) => setState(() => _currentIndex = index),
-            tabs: const [
-              GButton(icon: Icons.home, text: 'Home'),
-              GButton(icon: Icons.emoji_events_outlined, text: 'Leaderboard'),
-              GButton(icon: Icons.person_outline, text: 'Profile'),
-              GButton(icon: Icons.settings_outlined, text: 'Settings'),
+            tabs:  [
+              GButton(icon: Icons.home, text: AppLocalizations.of(context)!.home),
+              GButton(icon: Icons.emoji_events_outlined, text: AppLocalizations.of(context)!.leaderboard),
+              GButton(icon: Icons.person_outline, text: AppLocalizations.of(context)!.myProfile),
+              GButton(icon: Icons.settings_outlined, text: AppLocalizations.of(context)!.settings),
             ],
           ),
         ),

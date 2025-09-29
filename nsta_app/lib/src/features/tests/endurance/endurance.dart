@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:sih/src/shared/widgets/buttons.dart';
 import 'package:sih/src/shared/widgets/custom_appbar.dart'; // Assuming you have this file
 
@@ -15,7 +16,7 @@ class _EnduranceRunIntroScreenState extends State<EnduranceRunIntroScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar2(
-          title: 'Endurance Test', icon: Icons.arrow_back_outlined),
+          title: AppLocalizations.of(context)!.enduranceTest, icon: Icons.arrow_back_outlined, onPressed: Navigator.of(context).pop,),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
@@ -33,20 +34,20 @@ class _EnduranceRunIntroScreenState extends State<EnduranceRunIntroScreen> {
               ),
             ),
             const SizedBox(height: 20),
-            const Text('Endurance Run',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+            Text(AppLocalizations.of(context)!.enduranceRun,
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
-            const Text(
-              'Run a set distance or for a specified duration to test your cardiovascular fitness. Keep the runner in frame.',
-              style: TextStyle(color: Colors.black54),
+            Text(
+              AppLocalizations.of(context)!.runSetDistance,
+              style: const TextStyle(color: Colors.black54),
             ),
             const SizedBox(height: 24),
             PrimaryButton(
-                label: 'Start Test',
+                label: AppLocalizations.of(context)!.startTest,
                 onPressed: () =>
                     Navigator.of(context).pushNamed('/tests/camera')),
             const SizedBox(height: 12),
-            SecondaryButton(label: 'Watch Demo', onPressed: () {}),
+            SecondaryButton(label: AppLocalizations.of(context)!.watchDemo, onPressed: () {}),
           ],
         ),
       ),

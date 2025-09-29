@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:sih/src/core/theme/app_theme.dart';
 import 'package:sih/src/shared/widgets/sections.dart';
 
@@ -32,9 +33,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
       appBar: AppBar(
         // leading: IconButton(onPressed: (){}, icon: Icon(Icons.arrow_back_outlined, color: Colors.white,)),
         backgroundColor: AppTheme.primaryRed,
-        title: const Text(
-          'Leaderboard',
-          style: TextStyle(color: Colors.white),
+        title: Text(
+          AppLocalizations.of(context)!.leaderboard,
+          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
         ),
         bottom: TabBar(unselectedLabelColor: Colors.black,
           indicatorSize: TabBarIndicatorSize.label,
@@ -42,12 +43,12 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
           indicatorColor: Colors.white,
           controller: _tabController,
           labelColor: Colors.white,
-          tabs: const [
+          tabs: [
             Tab(
-              text: 'Global',
+              text: AppLocalizations.of(context)!.global,
             ),
-            Tab(text: 'Age Group'),
-            Tab(text: 'Local Center')
+            Tab(text: AppLocalizations.of(context)!.ageGroup),
+            Tab(text: AppLocalizations.of(context)!.localCenter)
           ],
         ),
       ),
@@ -66,10 +67,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
     return ListView(
       padding: EdgeInsets.all(pad),
       children: [
-        const SectionCard(
+        SectionCard(
           child: TextField(
               decoration: InputDecoration(
-                  hintText: 'Search athletes', prefixIcon: Icon(Icons.search))),
+                  hintText: AppLocalizations.of(context)!.searchAthletes, prefixIcon: const Icon(Icons.search))),
         ),
         SectionCard(
           child: Column(
@@ -77,7 +78,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                 10,
                 (i) => _LeaderboardRow(
                     rank: i + 1,
-                    name: 'Athlete ${i + 1}',
+                    name: '${AppLocalizations.of(context)!.athlete} ${i + 1}',
                     score: 1200 - i * 50)),
           ),
         ),

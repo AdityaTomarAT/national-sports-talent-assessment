@@ -54,6 +54,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart';
 // import 'package:provider/provider.dart';
 import 'package:sih/src/features/tests/veritcal_jump.dart/services/jump_analyzer.dart';
@@ -159,7 +160,7 @@ class _CameraTestScreenState extends State<CameraTestScreen> {
     final double minPad = MediaQuery.of(context).size.width > 600 ? 24 : 16;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Vertical Jump test')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.verticalJumpTest)),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.all(minPad),
@@ -187,14 +188,14 @@ class _CameraTestScreenState extends State<CameraTestScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Jump: ${_displayedJumpCm == null ? "--" : _displayedJumpCm!.toStringAsFixed(1)} cm', style: const TextStyle(color: Colors.white)),
+                                  Text(AppLocalizations.of(context)!.jump(_displayedJumpCm == null ? "--" : _displayedJumpCm!.toStringAsFixed(1)), style: const TextStyle(color: Colors.white)),
                                   const SizedBox(height: 6),
                                   SizedBox(
                                     width: 120,
                                     child: TextField(
                                       controller: _heightController,
                                       keyboardType: TextInputType.number,
-                                      decoration: const InputDecoration(hintText: 'Your height (cm)', isDense: true, border: InputBorder.none, hintStyle: TextStyle(color: Colors.white70)),
+                                      decoration: InputDecoration(hintText: AppLocalizations.of(context)!.yourHeightCm, isDense: true, border: InputBorder.none, hintStyle: const TextStyle(color: Colors.white70)),
                                       style: const TextStyle(color: Colors.white, fontSize: 12),
                                     ),
                                   ),
@@ -207,10 +208,10 @@ class _CameraTestScreenState extends State<CameraTestScreen> {
               ),
             ),
             const SizedBox(height: 16),
-            const Text('Position yourself to match the silhouette, then start recording.', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54)),
+            Text(AppLocalizations.of(context)!.positionInstruction, textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54)),
             const SizedBox(height: 16),
             PrimaryButton(
-              label: _recording ? 'Stop' : 'Start Recording',
+              label: _recording ? AppLocalizations.of(context)!.stopAndProcess : AppLocalizations.of(context)!.startRecording,
               onPressed: () {
                 setState(() {
                   _recording = !_recording;
@@ -228,15 +229,15 @@ class _CameraTestScreenState extends State<CameraTestScreen> {
                 showDialog(
                   context: context,
                   builder: (_) => AlertDialog(
-                    title: const Text('Jump Result'),
-                    content: Text('Measured jump: ${value.toStringAsFixed(1)} cm'),
+                    title: Text(AppLocalizations.of(context)!.jumpResult),
+                    content: Text(AppLocalizations.of(context)!.measuredJump(value)),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK')),
+                      TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context)!.ok)),
                     ],
                   ),
                 );
               },
-              child: const Text('Show Result'),
+              child: Text(AppLocalizations.of(context)!.showResult),
             ),
           ],
         ),
